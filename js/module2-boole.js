@@ -379,9 +379,35 @@
           </g>`;
         } else {
           const cnt = getInputPinCount(n);
+          const x = n.x, y = n.y;
+          let shape = '';
+          const fill = '#141c19';
+          if (n.gate === 'NOT') {
+            shape = `<path d="M${x - 44} ${y} H${x - 28} M${x + 24} ${y} H${x + 46}" stroke="${strokeCol}" stroke-width="2.2"/>
+              <polygon points="${x - 28},${y - 24} ${x - 28},${y + 24} ${x + 14},${y}" fill="${fill}" stroke="${strokeCol}" stroke-width="2.2"/>
+              <circle cx="${x + 19}" cy="${y}" r="5" fill="#0b0f0e" stroke="${strokeCol}" stroke-width="2.2"/>`;
+          } else if (n.gate === 'AND' || n.gate === 'NAND') {
+            const isNand = n.gate === 'NAND';
+            const endX = isNand ? x + 28 : x + 46;
+            shape = `<path d="M${x - 44} ${y - 14} H${x - 30} M${x - 44} ${y + 14} H${x - 30} M${endX} ${y} H${x + 46}" stroke="${strokeCol}" stroke-width="2.2"/>
+              <path d="M${x - 30} ${y - 26} V${y + 26} H${x - 2} A26 26 0 0 0 ${x - 2} ${y - 26} Z" fill="${fill}" stroke="${strokeCol}" stroke-width="2.2"/>
+              ${isNand ? `<circle cx="${x + 29}" cy="${y}" r="5" fill="#0b0f0e" stroke="${strokeCol}" stroke-width="2.2"/>` : ''}`;
+          } else {
+            // OR, NOR, XOR, XNOR
+            const isXor = n.gate === 'XOR' || n.gate === 'XNOR';
+            const isInv = n.gate === 'NOR' || n.gate === 'XNOR';
+            const bodyLeft = isXor ? x - 26 : x - 32;
+            const outTip = isInv ? x + 24 : x + 32;
+            shape = `<path d="M${x - 44} ${y - 14} H${x - 26} M${x - 44} ${y + 14} H${x - 26} M${isInv ? x + 34 : outTip} ${y} H${x + 46}" stroke="${strokeCol}" stroke-width="2.2"/>
+              ${isXor ? `<path d="M${x - 35} ${y - 26} Q${x - 21} ${y} ${x - 35} ${y + 26}" fill="none" stroke="${strokeCol}" stroke-width="2.2"/>` : ''}
+              <path d="M${bodyLeft} ${y - 26} Q${bodyLeft + 14} ${y} ${bodyLeft} ${y + 26} Q${x + 8} ${y + 26} ${outTip} ${y} Q${x + 8} ${y - 26} ${bodyLeft} ${y - 26} Z" fill="${fill}" stroke="${strokeCol}" stroke-width="2.2"/>
+              ${isInv ? `<circle cx="${outTip + 5}" cy="${y}" r="5" fill="#0b0f0e" stroke="${strokeCol}" stroke-width="2.2"/>` : ''}`;
+          }
+
           html += `<g data-node="${n.id}" style="cursor:grab">
-            <rect x="${n.x - 44}" y="${n.y - 28}" width="88" height="56" rx="12" fill="#141c19" stroke="${strokeCol}" stroke-width="2.2"/>
-            <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" fill="#e8f0ec" font-family="JetBrains Mono" font-size="14" font-weight="700">${n.gate}</text>
+            <rect x="${x - 44}" y="${y - 28}" width="90" height="56" fill="transparent"/>
+            ${shape}
+            <text x="${x - 6}" y="${y + 4}" text-anchor="middle" fill="#e8f0ec" font-family="JetBrains Mono" font-size="11" font-weight="700">${n.gate}</text>
             ${cnt === 1
               ? `<circle data-inpin="${n.id}" data-pinidx="0" cx="${n.x - 44}" cy="${n.y}" r="7" fill="#8ab4ff" stroke="#0b0f0e" stroke-width="2" style="cursor:crosshair"/>`
               : `<circle data-inpin="${n.id}" data-pinidx="0" cx="${n.x - 44}" cy="${n.y - 14}" r="7" fill="#8ab4ff" stroke="#0b0f0e" stroke-width="2" style="cursor:crosshair"/>
