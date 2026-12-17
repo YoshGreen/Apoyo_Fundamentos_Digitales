@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0xFD_lab · Laboratorio de Fundamentos Digitales</title>
+
+  <!-- Local offline-safe Google Fonts (Space Grotesk + JetBrains Mono) -->
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script defer src="./js/utils.js"></script>
+  <script defer src="./js/module1-numbers.js"></script>
+  <script defer src="./js/boole-engine.js"></script>
+  <script defer src="./js/module2-boole.js"></script>
+  <script defer src="./js/module3-karnaugh.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación de módulos">
+      <div class="brand">0x<span>FD</span>_lab</div>
+      <div class="brand-sub">Fundamentos Digitales · Auxiliatura de Docencia (Floyd 9ª Ed.)</div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn" data-module="mod-numbers" aria-pressed="true">
+          <span>01</span> Sistemas Numéricos
+        </button>
+        <button class="nav-btn" data-module="mod-boole" aria-pressed="false">
+          <span>02</span> Álgebra de Boole &amp; Circuitos
+        </button>
+        <button class="nav-btn" data-module="mod-karnaugh" aria-pressed="false">
+          <span>03</span> Mapas de Karnaugh
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        100% Estático · Offline-ready<br />
+        Diseñado para proyector 16:9 y dispositivos móviles.
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="mod-numbers" class="module-view active"></section>
+      <section id="mod-boole" class="module-view"></section>
+      <section id="mod-karnaugh" class="module-view"></section>
+    </main>
+  </div>
+</body>
+</html>
