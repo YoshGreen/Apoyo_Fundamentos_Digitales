@@ -125,6 +125,80 @@ button {
   font-weight: 700;
 }
 
+.sidebar-submenu {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 16px;
+  margin-top: -2px;
+  margin-bottom: 4px;
+}
+
+.sidebar-submenu.open {
+  display: flex;
+}
+
+.subnav-btn {
+  min-height: 36px;
+  text-align: left;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.subnav-btn:hover {
+  color: var(--text);
+  background: rgba(182, 243, 106, 0.05);
+}
+
+.subnav-btn[aria-pressed="true"] {
+  color: var(--accent);
+  background: rgba(182, 243, 106, 0.1);
+  border-color: rgba(182, 243, 106, 0.28);
+  font-weight: 600;
+}
+
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 8, 7, 0.86);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  cursor: pointer;
+}
+
+.qr-modal.open {
+  display: flex;
+}
+
+.qr-modal-box {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 0 40px rgba(182, 243, 106, 0.2);
+}
+
+.qr-modal-box img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 8px;
+}
+
 .sidebar-footer {
   margin-top: auto;
   padding: 14px 12px 0;

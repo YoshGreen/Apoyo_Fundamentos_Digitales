@@ -632,14 +632,20 @@
       sandbox: document.getElementById('m2-sub-sandbox')
     };
 
-    subTabs.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.sub;
-        subTabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sub === target)));
-        Object.keys(panes).forEach(k => {
-          panes[k].style.display = k === target ? 'flex' : 'none';
-        });
+    function switchBooleSub(target) {
+      subTabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sub === target)));
+      document.querySelectorAll('.subnav-btn[data-boole-sub]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.booleSub === target));
       });
+      Object.keys(panes).forEach(k => {
+        panes[k].style.display = k === target ? 'flex' : 'none';
+      });
+    }
+
+    FD.switchBooleSub = switchBooleSub;
+
+    subTabs.forEach(btn => {
+      btn.addEventListener('click', () => switchBooleSub(btn.dataset.sub));
     });
   };
 })(window.FDLab);

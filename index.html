@@ -29,10 +29,21 @@
         <button class="nav-btn" data-module="mod-boole" aria-pressed="false">
           <span>02</span> Álgebra de Boole &amp; Circuitos
         </button>
+        <div id="booleSubmenu" class="sidebar-submenu" aria-label="Subsecciones de Álgebra de Boole">
+          <button class="subnav-btn" data-boole-sub="theory" aria-pressed="false">A. Teoría y Leyes</button>
+          <button class="subnav-btn" data-boole-sub="simplifier" aria-pressed="true">B. Simplificador + Circuito</button>
+          <button class="subnav-btn" data-boole-sub="sandbox" aria-pressed="false">C. Sandbox Interactivo</button>
+        </div>
         <button class="nav-btn" data-module="mod-karnaugh" aria-pressed="false">
           <span>03</span> Mapas de Karnaugh
         </button>
       </nav>
+
+      <div style="margin-top: 12px;">
+        <button id="openQrBtn" class="btn sm" style="width:100%; border-color: rgba(182,243,106,0.35); color: var(--accent);">
+          Código QR de la página
+        </button>
+      </div>
 
       <div class="sidebar-footer">
         100% Estático · Offline-ready<br />
@@ -45,6 +56,14 @@
       <section id="mod-boole" class="module-view"></section>
       <section id="mod-karnaugh" class="module-view"></section>
     </main>
+  </div>
+
+  <div id="qrModal" class="qr-modal" role="dialog" aria-modal="true" aria-label="Código QR de la página">
+    <div class="qr-modal-box">
+      <div style="font:700 18px var(--font-mono); color:var(--accent); margin-bottom:12px;">0xFD_lab · Acceso Móvil</div>
+      <img src="./QR/qr.png" alt="Código QR de 0xFD_lab" />
+      <div style="font-size:13px; color:var(--text-muted); margin-top:12px;">Haz clic en cualquier parte para cerrar</div>
+    </div>
   </div>
 </body>
 </html>
